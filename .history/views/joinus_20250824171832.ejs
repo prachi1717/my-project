@@ -1,0 +1,68 @@
+ <%- include ('partials/header') %>
+<section>
+    <div class="container">
+    <div class="left">
+      <h1>Become a Volunteer</h1>
+      <p>At Child Smile Foundation, volunteers are the backbone of our mission. Join us to spread smiles and change lives.</p>
+
+      <h3>Why Volunteer with Us?</h3>
+      <ul>
+        <li>Impact lives of underprivileged children.</li>
+        <li>Gain experience & volunteer certificate.</li>
+        <li>Participate in real community projects.</li>
+      </ul>
+
+      <h3>How You Can Contribute</h3>
+      <p>Teach, manage events, run awareness drives, or help in health camps — there’s a role for everyone!</p>
+
+      <form id="volunteerForm" action="/joinus" method="POST" onsubmit="return validateForm()">
+        <input type="text" name="fullname" placeholder="Full Name" required minlength="2">
+        <input type="email" name="email" placeholder="Email Address" required>
+        <input type="tel" name="phone" placeholder="Phone Number (10 digits)" required pattern="[0-9]{10}">
+        <input type="text" name="address" placeholder="Address / City" required>
+
+        <!-- ✅ DOB field -->
+        <label><strong>Date of Birth:</strong></label>
+        <input type="date" name="dob" id="dob" required>
+
+        <label><strong>Skills (select all that apply):</strong></label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="skills" value="Teaching"> Teaching</label>
+          <label><input type="checkbox" name="skills" value="Event Management"> Event Management</label>
+          <label><input type="checkbox" name="skills" value="Fundraising"> Fundraising</label>
+          <label><input type="checkbox" name="skills" value="Social Media"> Social Media</label>
+          <label><input type="checkbox" name="skills" value="Designing"> Designing</label>
+        </div>
+
+        <label><strong>Select Program:</strong></label>
+        <select name="program" required>
+          <option value="">-- Select Program --</option>
+          <option value="Education Support">Education Support</option>
+          <option value="Health & Nutrition">Health & Nutrition</option>
+          <option value="Awareness Campaigns">Awareness Campaigns</option>
+          <option value="Fundraising Events">Fundraising Events</option>
+          <option value="Community Outreach">Community Outreach</option>
+        </select>
+
+        <textarea name="message" rows="4" placeholder="Why do you want to join us?" required></textarea>
+
+        <button type="submit">Join Us</button>
+      </form>
+    </div>
+
+    <div class="right">
+      <img src="https://via.placeholder.com/500x600?text=Child+Smile+Volunteers" alt="Volunteers with children">
+    </div>
+  </div>
+
+</section>
+
+
+
+
+
+
+
+
+
+ <%- include('partials/footer') %>

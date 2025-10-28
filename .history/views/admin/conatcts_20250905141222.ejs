@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contacts</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <h2>Contact Messages</h2>
+
+  <table class="table-vol">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Subject</th>
+        <th>Message</th>
+        <th>Received At</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (contacts.length === 0) { %>
+        <tr><td colspan="6">No contacts found</td></tr>
+      <% } else { %>
+        <% contacts.forEach(c => { %>
+          <tr data-id="<%= c._id %>">
+            <td><%= c.name %></td>
+            <td><%= c.email %></td>
+            <td><%= c.subject %></td>
+            <td><%= c.message %></td>
+            <td><%= c.createdAt.toLocaleString() %></td>
+            <td>
+              <button class="reply-btn" data-id="<%= c._id %>" data-email="<%= c.email %>">Reply</button>
+            </td>
+          </tr>
+        <% }) %>
+      <% } %>
+    </tbody>
+  </table>
+
+  <!-- Simple reply modal -->
+  <div id="replyModal" style="display:none;">
+    <h3>Reply to Contact</h3>
+    <form id="replyForm">
+      <textarea name="replyMessage" placeholder="Type your reply..." required></textarea>
+      <input type="hidden" name="contactId" id="contactId">
+      <button type="submit">Send Reply</button>
+      <button type="button" onclick="closeModal()">Cancel</button>
+    </form>
+  </div>
+
+<script>
+  const replyModal = document.getElementById("replyModal");
+  const contactIdInput = document.getElementById("contactId");
+
+  // open modal
+  document.querySelectorAll(".reply-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      contactIdInput.value = btn.dataset.id;
+      replyModal.style.display = "block";
+    });
+  });
+
+  // close modal
+  function closeModal() {
+    replyModal.style.display = "none";
+  }
+
+  // handle reply submit
+  document.getElementById("replyForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const contactId = contactIdInput.value;
+    const replyMessage = e.target.replyMessage.value;
+
+    const res = await fetch(`/admin/contacts/${contactId}/reply`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ replyMessage })
+    });
+
+    const json = await res.json();
+    alert(json.msg);
+    if (json.success) closeModal();
+  });
+</script>
+</body>
+</html>

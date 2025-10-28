@@ -1,0 +1,1 @@
+<li><a href="/admin/subscribers">Subscribers</a></li> <!-- ✅ yeh link -->

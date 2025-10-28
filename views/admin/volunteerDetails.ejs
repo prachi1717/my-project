@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Volunteer Details</title>
+  <link rel="stylesheet" href="/css/volunteers.css">
+</head>
+<body>
+  <h2>Volunteer Details</h2>
+  <div class="detail-card">
+    <p><strong>Name:</strong> <%= vol.name %></p>
+    <p><strong>Email:</strong> <%= vol.email %></p>
+    <p><strong>Phone:</strong> <%= vol.phone %></p>
+    <p><strong>Address:</strong> <%= vol.address || '-' %></p>
+    <p><strong>Date of Birth:</strong> <%= vol.dob ? vol.dob.toDateString() : '-' %></p>
+    <p><strong>Skills:</strong> <%= vol.skills || '-' %></p>
+    <p><strong>Program:</strong> <%= vol.program || '-' %></p>
+    <p><strong>Why Join:</strong> <%= vol.whyJoin || '-' %></p>
+    <p><strong>Status:</strong> <span class="status-cell"><%= vol.status %></span></p>
+
+    <div class="actions">
+      <form action="/admin/volunteers/<%= vol._id %>/approve" method="POST" style="display:inline;">
+        <button type="submit">Approve</button>
+      </form>
+      <form action="/admin/volunteers/<%= vol._id %>/reject" method="POST" style="display:inline;">
+        <button type="submit">Reject</button>
+      </form>
+      <form action="/admin/volunteers/<%= vol._id %>/delete" method="POST" style="display:inline;" onsubmit="return confirm('Delete?');">
+        <button type="submit">Delete</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
+ 

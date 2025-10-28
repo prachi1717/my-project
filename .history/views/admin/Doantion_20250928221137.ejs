@@ -1,0 +1,67 @@
+<%- include('partials/header') %>
+
+<section class="sec">
+  <h2>Donation Dashboard</h2>
+
+  <!-- Search & Filter -->
+  <form method="GET" action="/admin/donations" style="margin-bottom:20px;">
+    <input type="text" name="search" placeholder="Search by name or email" value="<%= search || '' %>">
+    
+    <select name="cause">
+      <option value="">-- All Causes --</option>
+      <option value="education" <%= cause==='education'?'selected':'' %>>Education Support</option>
+      <option value="animal" <%= cause==='animal'?'selected':'' %>>Orphanage & Education Support</option>
+      <option value="medical" <%= cause==='medical'?'selected':'' %>>Emergency Medical Support</option>
+      <option value="animal_support" <%= cause==='animal_support'?'selected':'' %>>Animal Support</option>
+      <option value="old_age" <%= cause==='old_age'?'selected':'' %>>Old Age Support</option>
+      <option value="meal" <%= cause==='meal'?'selected':'' %>>Mid Day Meal Support</option>
+      <option value="women_empowerment" <%= cause==='women_empowerment'?'selected':'' %>>Women Empowerment Support</option>
+    </select>
+
+    <select name="status">
+      <option value="">-- All Status --</option>
+      <option value="success" <%= status==='success'?'selected':'' %>>Success</option>
+      <option value="pending" <%= status==='pending'?'selected':'' %>>Pending</option>
+      <option value="failed" <%= status==='failed'?'selected':'' %>>Failed</option>
+    </select>
+
+    <button type="submit">Filter</button>
+  </form>
+
+  <table class="table-vol" border="1" cellpadding="5" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Amount (INR)</th>
+        <th>Cause</th>
+        <th>Payment ID</th>
+        <th>Order ID</th>
+        <th>Status</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if(donations.length === 0){ %>
+        <tr><td colspan="9">No donations found</td></tr>
+      <% } else { %>
+        <% donations.forEach(d => { %>
+          <tr>
+            <td><%= d.name %></td>
+            <td><%= d.email %></td>
+            <td><%= d.phone || '-' %></td>
+            <td>₹<%= d.amount %></td>
+            <td><%= d.cause.replace('_',' ').toUpperCase() %></td>
+            <td><%= d.payment_id %></td>
+            <td><%= d.order_id %></td>
+            <td><%= d.status.charAt(0).toUpperCase() + d.status.slice(1) %></td>
+            <td><%= d.createdAt.toLocaleString() %></td>
+          </tr>
+        <% }) %>
+      <% } %>
+    </tbody>
+  </table>
+</section>
+
+

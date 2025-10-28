@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar1">
+      <h2 class="logo">NGO</h2>
+      <ul>
+        <li class="active">Dashboard</li>
+        <li><a href="/admin/subscribers">Subscribers</a></li> <!-- ✅ yeh link -->
+      
+        <li><a href="/admin/volunteers">Volunteers</a></li>
+  <li>Donations</li>
+<li><a href="/admin/contacts">Contacts</a></li>
+       <li><a href="/admin/contacts">projects </a></li>
+        <li>Content Management</li>
+        <li>Settings</li>
+        <li>Profile</li>
+        <li>Logout</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content1">
+      <h2>Dashboard</h2>
+
+      <!-- Top 4 Cards -->
+      <div class="cards-row">
+        <div class="cardone">
+          <span class="icon">💰</span>
+          <div>
+            <h3><%= totalDonations %></h3>
+            <p>Total Donations</p>
+          </div>
+        </div>
+
+        <div class="cardone">
+          <span class="icon">🙋</span>
+          <div>
+            <h3><%= totalVolunteers %></h3>
+            <p>Total Volunteers</p>
+          </div>
+        </div>
+
+        <div class="cardone">
+          <span class="icon">👥</span>
+          <div>
+            <h3><%= totalSubscribers %></h3>
+            <p>Total Subscribers</p>
+          </div>
+        </div>
+
+        <div class="cardone">
+          <span class="icon">💬</span>
+          <div>
+            <h3><%= totalMessages %></h3>
+            <p>Total Contact Messages</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activities -->
+      <div class="recent-activities">
+        <h3>Recent Activities</h3>
+        <ul>
+          <% activities.slice(0,5).forEach(a => { %>
+            <li>
+              <% if(a.type === 'Donation'){ %>💰<% } %>
+              <% if(a.type === 'Volunteer'){ %>🙋<% } %>
+              <% if(a.type === 'Subscriber'){ %>👥<% } %>
+              <% if(a.type === 'Message'){ %>💬<% } %>
+              <%= a.text %>  
+              <small>(<%= a.date ? a.date.toLocaleString() : '' %>)</small>
+            </li>
+          <% }) %>
+        </ul>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

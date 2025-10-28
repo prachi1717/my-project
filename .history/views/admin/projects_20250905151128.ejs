@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Manage Projects</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <h2>Projects</h2>
+
+  <!-- Add Project Form -->
+  <form action="/admin/projects/add" method="POST" class="project-form">
+    <input type="text" name="title" placeholder="Project Title" required>
+    <textarea name="description" placeholder="Project Description"></textarea>
+    <input type="text" name="image" placeholder="Image URL (optional)">
+    <button type="submit">Add Project</button>
+  </form>
+
+  <!-- Project List -->
+  <table class="table-projects">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Image</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (projects.length === 0) { %>
+        <tr><td colspan="4">No projects found</td></tr>
+      <% } else { %>
+        <% projects.forEach(p => { %>
+          <tr>
+            <td><%= p.title %></td>
+            <td><%= p.description %></td>
+            <td>
+              <% if (p.image) { %>
+                <img src="<%= p.image %>" alt="Project" width="80">
+              <% } else { %>
+                No Image
+              <% } %>
+            </td>
+            <td>
+              <form action="/admin/projects/<%= p._id %>/delete" method="POST" style="display:inline;">
+                <button type="submit" onclick="return confirm('Delete this project?')">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      <% } %>
+    </tbody>
+  </table>
+</body>
+</html>

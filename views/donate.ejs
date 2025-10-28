@@ -1,0 +1,121 @@
+<%- include('partials/header') %>
+
+
+<section class="sec">
+  <div class="donate-form-container">
+    <h2>Bring a Smile — Donate Now</h2>
+
+    <div class="amount-buttons">
+      <button type="button" onclick="setAmount(500)">₹500</button>
+      <button type="button" onclick="setAmount(1000)">₹1000</button>
+      <button type="button" onclick="setAmount(2500)">₹2500</button>
+      <button type="button" onclick="setAmount(3000)">₹3000</button>
+      <button type="button" onclick="setAmount(5000)">₹5000</button>
+    </div>
+
+    <form id="donateForm">
+      <div class="form-group full-width">
+        <label>Or Enter Custom Amount (INR)</label>
+        <input type="number" id="amount" placeholder="Custom amount" min="1" required>
+      </div>
+
+      <div class="form-group name">
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Your Name" required>
+      </div>
+
+      <div class="form-group email">
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="you@example.com" required>
+      </div>
+
+      <div class="form-group phone">
+        <label>Phone Number</label>
+        <input type="tel" id="phone" placeholder="10-digit phone no">
+      </div>
+
+      <div class="form-group cause">
+        <label>Select Program / Cause</label>
+        <select id="cause" required>
+          <option value="">-- Select a Cause --</option>
+          <option value="education">Education Support</option>
+          <option value="animal">Orphange & Education Support</option>
+          <option value="medical">Emergency Medical Support</option>
+          <option value="animal_support">Animal Support</option>
+          <option value="old_age">Old Age Support</option>
+          <option value="meal">Mid Day Meal Support</option>
+          <option value="women_empowerment">Women Empowerment Support</option>
+        </select>
+      </div>
+
+      <button type="button" id="proceedBtn" class="donate-btnn">Proceed to Donate</button>
+      <p class="trust-note">🔒 Your donation is 100% secure and will directly benefit the children.</p>
+    </form>
+  </div>
+</section>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+function setAmount(val){
+  document.getElementById('amount').value = val;
+}
+
+document.getElementById('proceedBtn').addEventListener('click', async function(e){
+  e.preventDefault();
+
+  const amount = document.getElementById('amount').value;
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const phone = document.getElementById('phone').value;
+  const cause = document.getElementById('cause').value;
+
+  if(!amount || !name || !email || !cause){
+    alert('Please fill all required fields!');
+    return;
+  }
+
+  // Create order from backend
+  const orderRes = await fetch('/create-order', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ amount })
+  });
+  const order = await orderRes.json();
+
+  // Razorpay options
+  const options = {
+    key: 'rzp_test_1DP5mmOlF5G5ag',
+    amount: order.amount,
+    currency: 'INR',
+    name: 'NGO Donation',
+    order_id: order.id,
+    handler: async function(response){
+      const saveRes = await fetch('/donate', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          name, email, phone, cause,
+          amount, order_id: order.id,
+          payment_id: response.razorpay_payment_id
+        })
+      });
+      const saveData = await saveRes.json();
+      if(saveData.success){
+        window.location.href = `/receipt/${saveData.payment_id}`;
+      } else {
+        alert('Payment save failed');
+      }
+    },
+    theme: { color: '#F37254' }
+  };
+
+  const rzp = new Razorpay(options);
+  rzp.open();
+});
+</script>
+
+<%- include('partials/footer') %>

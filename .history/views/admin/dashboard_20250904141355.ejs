@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2 class="logo2">NGO</h2>
+      <ul>
+        <li><a href="#">Dashboard</a></li>
+        <li><a href="#">Donations</a></li>
+        <li><a href="#">Volunteers</a></li>
+        <li><a href="#">Subscribers</a></li>
+        <li><a href="#">Contact Messages</a></li>
+        <li><a href="#">Programs & Projects</a></li>
+        <li><a href="#">Content Management</a></li>
+        <li><a href="#">Settings</a></li>
+        <li><a href="#">Profile</a></li>
+        <li><a href="/admin/logout">Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <h1>Dashboard</h1>
+
+      <!-- Top Cards -->
+  <div class="cards">
+  <div class="card">
+    <h3><%= totalDonations %></h3>
+    <p>Total Donations</p>
+  </div>
+  <div class="card">
+    <h3><%= totalVolunteers %></h3>
+    <p>Total Volunteers</p>
+  </div>
+  <div class="card">
+    <h3><%= totalSubscribers %></h3>
+    <p>Total Subscribers</p>
+  </div>
+  <div class="card">
+    <h3><%= totalMessages %></h3>
+    <p>Total Contact Messages</p>
+  </div>
+</div>
+
+<!-- Recent Activities -->
+<div class="recent-activity">
+  <h2>Recent Activities</h2>
+  <ul>
+    <% activities.slice(0,5).forEach(activity => { %>
+      <li><%= activity.text %> - <%= activity.date.toLocaleString() %></li>
+    <% }) %>
+  </ul>
+</div>
+
+    </main>
+  </div>
+
+</body>
+</html>

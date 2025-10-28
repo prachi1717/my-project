@@ -1,0 +1,83 @@
+ <%- include ('partials/header') %>
+<section class="sec2">
+ <div class="big-image"></div>
+
+  <!-- Contact Wrapper -->
+  <div class="contact-wrapper">
+    
+    <!-- Left Side Info -->
+    <div class="contact-info">
+      <h3>Get in Touch</h3>
+      
+      <div class="info-box">
+        <span>📍</span>
+        <p><strong>Location:</strong><br>
+        C/110, Shree Shanti Ganga chs Ltd.<br>
+        Bldg No.C, Station Road, Bhayandar East,<br>
+        Thane - 401105</p>
+      </div>
+
+      <div class="info-box">
+        <span>✉️</span>
+        <p><strong>Email:</strong><br>
+        info@childsmilefoundation.org.in</p>
+      </div>
+
+      <div class="info-box">
+        <span>📞</span>
+        <p><strong>Call:</strong><br>
+        +91 97693 32233</p>
+      </div>
+    </div>
+
+    <!-- Right Side Form -->
+    <form id="contactForm" class="contact-form">
+      <input type="text"  name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <input type="text"  name="subject" placeholder="Subject" required>
+      
+      <textarea  name="message" class="con-text" placeholder="Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+  </div>
+
+
+
+<script>
+  const form = document.querySelector("#contactForm"); // apne form ka id dalo
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault(); // form page reload na kare
+
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData);
+
+    try {
+      const res = await fetch("/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      form.reset();
+      const result = await res.json();
+
+      
+    } catch (err) {
+      alert("Server error. Please try again.");
+      console.error(err);
+    }
+  });
+
+  function closePopup() {
+    document.getElementById("thankyouPopup").style.display = "none";
+  }
+</script>
+
+
+
+
+
+
+</section>
+ <%- include('partials/footer') %>

@@ -1,0 +1,270 @@
+ <%- include ('partials/header') %>
+
+    <section class="hero">
+      <img class="hero-bg" src="/images/child.jpg" alt="Smiling kids">
+      <div class="hero-overlay"></div>
+      <div class="hero-text">
+        <h1>Every Child Deserves a Smile —<br> Let’s Make It Happen Together</h1>
+        <div class="hero-buttons">
+          <a href="/donate" class="btn-donate">DONATE NOW</a>
+          <a href="/join" class="btn-join">JOIN US</a>
+        </div>
+      </div>
+    </section>
+
+<!-- -------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
+
+   <section class="about-section">
+  <div class="welcome-message">
+    <h1 class="tracking-in-text">Welcome to Child Smile Foundation</h1>
+    <p class="bouncy-subtext">Bringing Smiles, Changing Lives</p>
+  </div>
+
+  <div class="about-container">
+    <div class="about-text">
+      <h2>Who We Are</h2>
+      <div class="divider"></div>
+      <p>
+        Child Smile is a non-profit organization focused on addressing the basic needs of underprivileged children.
+        We are dedicated to creating opportunities where they are most needed — ensuring access to nutritious food,
+        quality education, proper healthcare, and a safe environment. Our mission is to help every child realize their
+        full potential by breaking the cycle of poverty and providing the tools for a brighter future.
+      </p>
+      <p>
+        Since our inception, Child Smile Foundation has worked hand-in-hand with communities, volunteers, and partners
+        to bring lasting change. From organizing educational programs and health camps to distributing essentials and
+        supporting orphanages, we strive to make a meaningful difference in the lives of children who need it most.
+      </p>
+      <p>
+        At the heart of our work is a simple belief: <strong>every child deserves a happy, healthy childhood and a reason to smile.</strong>
+      </p>
+      <p>
+        Join us in this journey of hope, compassion, and change. Together, we can build a future where no child is left behind.
+      </p>
+      <a href="/about" class="read-more">READ MORE</a>
+    </div>
+
+    <div class="team-images">
+      <img src="/images/who.png" alt="Team Members" height="100" width="">
+     
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
+
+
+<section class="what-we-do">
+  <h2>What We Do</h2>
+  <div class="cards-container">
+
+    <!-- Education Support -->
+    <div class="program-card">
+      <div class="img-container">
+        <img src="/images/vol5.jpg" alt="Education Support">
+      </div>
+      <h3>Education Support</h3>
+      <p>We believe every child deserves a chance to learn. Child Smile Foundation helps underprivileged children by providing school supplies, school enrollment, tutoring, and digital education support.</p>
+      <a href="/ourprogram" class="read-more-btn">Read More</a>
+    </div>
+
+    <!-- Orphanage Support -->
+    <div class="program-card">
+      <div class="img-container">
+        <img src="/images/aboutbg.jpg" alt="Orphanage Support">
+      </div>
+      <h3>Orphanage Support</h3>
+      <p>A safe home is just the start. We work with  orphanages to give children good nutrition, care, education, and a loving environment — from clothes and hygiene kits to fun activities and mentorship, we help them feel like family</p>
+      <a href="/ourprogram" class="read-more-btn">Read More</a>
+    </div>
+
+    <!-- Emergency Medical Support -->
+    <div class="program-card">
+      <div class="img-container">
+        <img src="/images/health2.jpg" alt="Emergency Medical Support">
+      </div>
+      <h3>Emergency Medical Support</h3>
+      <p>When every second counts, we act fast. Child Smile Foundation responds to urgent health crises by providing on-the-spot medical aid, emergency transport, and financial assistance for critical treatments. </p>
+      <a href="/ourprogram" class="read-more-btn">Read More</a>
+    </div>
+  </div>
+</section>
+
+<!-- --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
+
+
+<section class="donate-section">
+  <div class="donate-img-wrapper">
+    <img src="/images/donate.png" alt="Donate Banner">
+    <div class="donate-content">
+      <h2>"Your smallest act of giving can light up a child's entire world.</h2>
+      <h2>A  smile, a book, a meal — every rupee makes a difference."</h2>
+      <a href="/donate" class="donate-btn">Donate Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
+
+<section class="impact-section">
+  <h2 class="impact-heading">Our Impact</h2>
+  <div class="impact-cards">
+    
+    <div class="impact-card">
+      <div class="impact-icon">📚</div>
+      <h3>Education Support</h3>
+      <p><span class="counter" data-target="1267">0</span>+ children supported</p>
+    </div>
+
+    <div class="impact-card">
+      <div class="impact-icon">🏠</div>
+      <h3>Orphanage Support</h3>
+      <p><span class="counter" data-target="1871">0</span>+ orphans supported</p>
+    </div>
+
+    <div class="impact-card">
+      <div class="impact-icon">🚑</div>
+      <h3>Medical Emergency</h3>
+      <p><span class="counter" data-target="657">0</span>+ lives assisted</p>
+    </div>
+
+    <div class="impact-card">
+    <div class="impact-icon">🧓</div>
+      <h3>Old Age Support</h3>
+      <p><span class="counter" data-target="346">0</span>+ elderly cared for</p>
+    </div>
+
+    <div class="impact-card">
+      <div class="impact-icon">🍱</div>
+      <h3>Mid-Day Meals</h3>
+      <p><span class="counter" data-target="1682">0</span>+ meals served</p>
+    </div>
+
+  </div>
+</section>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const counters = document.querySelectorAll('.counter');
+
+  const options = {
+    threshold: 0.6
+  };
+
+  const animateCount = (el) => {
+    const target = +el.getAttribute('data-target');
+    const speed = 200; // lower = faster
+    const updateCount = () => {
+      const current = +el.innerText;
+      const increment = Math.ceil(target / speed);
+      if (current < target) {
+        el.innerText = current + increment;
+        setTimeout(updateCount, 20);
+      } else {
+        el.innerText = target;
+      }
+    };
+    updateCount();
+  };
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCount(entry.target);
+        // Optional: unobserve after count (remove below line to count again on scroll)
+        observer.unobserve(entry.target);
+      }
+    });
+  }, options);
+
+  counters.forEach(counter => observer.observe(counter));
+});
+</script>
+
+
+<!-- ------------------------------------------------------------------------------------------------------------------------------------------------ -->
+<!-- POPUP OVERLAY -->
+<div id="subscribePopup" class="popup-overlay">
+  <div class="popup-box">
+    <span id="close-popup" class="close-btn">&times;</span>
+    <h2>Welcome to Child Smile Foundation</h2>
+
+    <!-- IMPORTANT: id fix kiya -->
+    <form id="subscribeForm" >
+      <input type="text" id="sub-name" name="name" placeholder="Enter your Full Name" required pattern="[A-Za-z\s]{2,}" title="Please enter at least 2 letters.">
+      <input type="email" id="sub-email" name="email" placeholder="Enter your Email Address" required>
+      <input type="tel" id="sub-phone" name="phone" placeholder="Enter your Phone Number" pattern="[0-9]{10}">
+      <button type="submit" id="subscribeBtn">SUBSCRIBE NOW</button>
+    </form>
+  </div>
+</div>
+
+
+
+
+
+<script>
+  window.onload = function() {
+    // Show popup after 2 sec (only once per user)
+    if (!localStorage.getItem("subscribeShown")) {
+      setTimeout(function() {
+        document.getElementById("subscribePopup").style.display = "flex";
+        localStorage.setItem("subscribeShown", "true");
+      }, 2000);
+    }
+
+
+    document.getElementById("close-popup").addEventListener("click", function() {
+      document.getElementById("subscribePopup").style.display = "none";
+    });
+  }
+
+  const popup = document.getElementById('subscribePopup');
+  const closeBtn = document.getElementById('close-popup');
+  const form = document.getElementById('subscribeForm');
+
+ 
+ 
+
+
+  closeBtn.addEventListener('click', () => {
+    popup.style.display = 'none';
+    localStorage.setItem('subscribeShown', 'true');
+  });
+
+ <!-- using ajax here -->
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById('sub-name').value.trim();
+    const email = document.getElementById('sub-email').value.trim();
+    const phone = document.getElementById('sub-phone').value.trim();
+
+    if (!email) return alert('Email required!');
+
+    try {
+      const res = await fetch('/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, phone })
+      });
+
+      const data = await res.json();
+
+      
+     
+      popup.style.display = 'none';
+      localStorage.setItem('subscribeShown', 'true');
+
+    } catch(err) {
+      console.error(err);
+      alert('Something went wrong, please try again.');
+    }
+  });
+</script>
+
+
+<%- include('partials/footer') %>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Volunteers</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <h2>Volunteers</h2>
+
+  <form method="GET" action="/admin/volunteers" class="search-filter">
+    <input type="text" name="q" placeholder="Search name / email / phone" value="<%= q || '' %>">
+    <select name="status">
+      <option value="all" <%= statusFilter==='all' ? 'selected' : '' %>>All</option>
+      <option value="Pending" <%= statusFilter==='Pending' ? 'selected' : '' %>>Pending</option>
+      <option value="Approved" <%= statusFilter==='Approved' ? 'selected' : '' %>>Approved</option>
+      <option value="Rejected" <%= statusFilter==='Rejected' ? 'selected' : '' %>>Rejected</option>
+    </select>
+    <button type="submit">Filter</button>
+  </form>
+
+  <table class="table-vol">
+    <thead>
+      <tr>
+        <th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Skills</th><th>Program</th><th>Status</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (volunteers.length === 0) { %>
+        <tr><td colspan="8">No volunteers found</td></tr>
+      <% } else { %>
+        <% volunteers.forEach((v, idx) => { %>
+          <tr data-id="<%= v._id %>">
+            <td><%= idx+1 %></td>
+            <td><%= v.name %></td>
+            <td><%= v.email %></td>
+            <td><%= v.phone %></td>
+            <td><%= v.skills %></td>
+            <td><%= v.program %></td>
+            <td class="status-cell"><%= v.status %></td>
+            <td>
+              <a href="/admin/volunteers/<%= v._id %>">View</a>
+              <button class="approve-btn" data-id="<%= v._id %>">Approve</button>
+              <button class="reject-btn" data-id="<%= v._id %>">Reject</button>
+              <button class="delete-btn" data-id="<%= v._1 %>">Delete</button>
+            </td>
+          </tr>
+        <% }) %>
+      <% } %>
+    </tbody>
+  </table>
+
+<script>
+  // helper to call a POST endpoint and return json
+  async function postJSON(url) {
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+    return res.json();
+  }
+
+  // Approve
+  document.querySelectorAll('.approve-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.id;
+      if (!confirm('Approve this volunteer?')) return;
+      btn.disabled = true;
+      const json = await postJSON(`/admin/volunteers/${id}/approve`);
+      if (json.success) {
+        const row = btn.closest('tr');
+        row.querySelector('.status-cell').textContent = json.status;
+        // optional: disable approve button
+      } else {
+        alert(json.msg || 'Error');
+        btn.disabled = false;
+      }
+    });
+  });
+
+  // Reject
+  document.querySelectorAll('.reject-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.id;
+      if (!confirm('Reject this volunteer?')) return;
+      btn.disabled = true;
+      const json = await postJSON(`/admin/volunteers/${id}/reject`);
+      if (json.success) {
+        const row = btn.closest('tr');
+        row.querySelector('.status-cell').textContent = json.status;
+      } else {
+        alert(json.msg || 'Error');
+        btn.disabled = false;
+      }
+    });
+  });
+
+  // Delete
+  document.querySelectorAll('.delete-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.id;
+      if (!confirm('Delete this volunteer?')) return;
+      btn.disabled = true;
+      const json = await postJSON(`/admin/volunteers/${id}/delete`);
+      if (json.success) {
+        btn.closest('tr').remove();
+      } else {
+        alert(json.msg || 'Error');
+        btn.disabled = false;
+      }
+    });
+  });
+</script>
+</body>
+</html>

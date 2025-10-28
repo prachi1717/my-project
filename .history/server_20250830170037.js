@@ -1,0 +1,79 @@
+require('dotenv').config();
+const express = require('express');
+const mongoose = require('mongoose');
+const path = require('path');
+
+const app = express();
+
+// body-parser optional, but kept for your comments
+const bodyParser = require('body-parser');
+// path duplicate removed (already required above)
+
+// ---------------------- Middleware ----------------------
+app.use(express.static('public'));
+app.use(bodyParser.urlencoded({ extended: true })); // tumhare comment ke hisaab se
+app.use(express.urlencoded({ extended: true })); // important for HTML form
+app.use(express.json());
+
+app.set('views', path.join(__dirname,'views'));
+app.set('view engine', 'ejs');
+
+// ---------------------- Routes ----------------------
+
+// Home
+app.get('/', (req, res) => {
+  res.render('home');
+});
+// ----------------------------------------------------------------------------------------------------------------------------------------
+
+// About
+app.get('/about', (req, res) => {
+  res.render('about');
+});
+// ----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+// Program
+app.get('/ourprogram', (req, res) => {
+  res.render('ourprogram');
+});
+// -----------------------------------------------------------------------------------------------------------------------------------------------------
+
+// Projects
+app.get('/ourproject', (req, res) => {
+  res.render('ourproject');
+});
+
+app.get('/read1', (req, res) => {
+  res.render('read1');
+});
+
+app.get('/read2', (req, res) => {
+  res.render('read2');
+});
+// ----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+// Donate
+app.get('/donate', (req, res) => {
+  res.render('donate');
+});
+// -----------------------------------------------------------------------------------------------------------------------
+
+// Join Us
+app.get('/joinus', (req, res) => {
+  res.render('joinus');
+});
+// ===============================================================================================================================================
+
+// Contact 
+app.get('/contact',(req,res)=>{
+  res.render('contact');
+});
+
+// ---------------------- MongoDB Connection ----------------------
+
+// ===========================================================================================================================================================================
+// Start server
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
+});

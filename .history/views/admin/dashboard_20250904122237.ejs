@@ -1,0 +1,49 @@
+<!-- views/admin/dashboard.ejs -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin • Dashboard</title>
+  <style>
+    body{font-family:system-ui;background:#0f172a;color:#e2e8f0;margin:0;padding:24px}
+    .top{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:#111827;padding:16px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+    .muted{color:#94a3b8;font-size:12px}
+    a{color:#22c55e;text-decoration:none}
+    ul{margin:8px 0 0 16px}
+  </style>
+</head>
+<body>
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h2>NGO Admin Dashboard</h2>
+    <div><a href="/admin/logout">Logout</a></div>
+  </div>
+
+  <div class="top">
+    <div class="card">
+      <div class="muted">Total Donations</div>
+      <h2><%= totalDonations %></h2>
+    </div>
+    <div class="card">
+      <div class="muted">Total Subscribers</div>
+      <h2><%= totalSubscribers %></h2>
+    </div>
+    <div class="card">
+      <div class="muted">Total Volunteers</div>
+      <h2><%= totalVolunteers %></h2>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="muted">Recent Donations</div>
+    <% if ((recentDonations||[]).length === 0) { %>
+      <p class="muted">No data yet.</p>
+    <% } else { %>
+      <ul>
+        <% recentDonations.forEach(d => { %>
+          <li><%= d.donorName || 'Anonymous' %> donated ₹<%= d.amount %> — <%= new Date(d.createdAt).toLocaleString() %></li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </div>
+</body>
+</html>

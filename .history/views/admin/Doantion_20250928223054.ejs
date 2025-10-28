@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Donation Dashboard</title>
+  <style>
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px; border: 1px solid #ccc; text-align: left; }
+    th { background: #f4f4f4; }
+  </style>
+</head>
+<body>
+  <h1>Donation Dashboard</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Cause</th>
+        <th>Amount (₹)</th>
+        <th>Payment ID</th>
+        <th>Order ID</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Receipt</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% donations.forEach((donation, index) => { %>
+        <tr>
+          <td><%= index + 1 %></td>
+          <td><%= donation.name %></td>
+          <td><%= donation.email %></td>
+          <td><%= donation.phone %></td>
+          <td><%= donation.cause %></td>
+          <td><%= donation.amount %></td>
+          <td><%= donation.payment_id %></td>
+          <td><%= donation.order_id %></td>
+          <td><%= donation.status %></td>
+          <td><%= donation.createdAt.toLocaleString() %></td>
+          <td><a href="/receipt/<%= donation.payment_id %>" target="_blank">View</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</body>
+</html>

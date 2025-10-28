@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contacts</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .reply-form { display: none; margin-top: 5px; }
+    .reply-form input { padding: 5px; width: 70%; }
+    .reply-form button { padding: 5px; }
+    .replies-list { margin-top: 5px; padding-left: 20px; }
+  </style>
+</head>
+<body class="con">
+  <h2>Contact Messages</h2>
+
+  <table class="table-vol">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th> <!-- Added Phone column in header -->
+        <th>Subject</th>
+        <th>Message</th>
+        <th>Received At</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (contacts.length === 0) { %>
+        <tr><td colspan="7">No contacts found</td></tr>
+      <% } else { %>
+        <% contacts.forEach(c => { %>
+          <tr data-id="<%= c._id %>">
+            <td><%= c.name %></td>
+            <td><%= c.email %></td>
+            <td><%= c.phone %></td> <!-- Display phone here -->
+            <td><%= c.subject %></td>
+            <td><%= c.message %></td>
+            <td><%= c.createdAt.toLocaleString() %></td>
+            <td>
+              <!-- Reply Button -->
+              <button class="reply-btn" data-id="<%= c._id %>">Reply</button>
+
+              <!-- Reply Form -->
+              <form class="reply-form" method="POST" action="/admin/contacts/<%= c._id %>/reply">
+                <input type="text" name="replyText" placeholder="Type your reply..." required>
+                <button type="submit">Send</button>
+              </form>
+
+              <!-- Previous Replies -->
+              <% if(c.replies && c.replies.length > 0){ %>
+                <ul class="replies-list">
+                  <% c.replies.forEach(r => { %>
+                    <li><%= r.text %> - <%= r.date.toLocaleString() %></li>
+                  <% }) %>
+                </ul>
+              <% } %>
+
+              <% if(c.replyMessage) { %>
+                <strong>Reply:</strong> <%= c.replyMessage %> <br>
+                <small>At: <%= c.repliedAt.toLocaleString() %></small>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      <% } %>
+    </tbody>
+  </table>
+
+  <script>
+    // Show/Hide reply form when button is clicked
+    document.querySelectorAll('.reply-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const form = btn.nextElementSibling;
+        form.style.display = form.style.display === 'block' ? 'none' : 'block';
+      });
+    });
+  </script>
+</body>
+</html>

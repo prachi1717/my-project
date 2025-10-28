@@ -1,0 +1,65 @@
+<footer class="custom-footer">
+  <div class="footer-container">
+
+    <!-- Logo + Social -->
+    <div class="footer-col">
+      <h2><img src="/images/logo.jpg"  alt="Logo Icon" class="footer-icon"> Child Smile Foundation</h2>
+      <div class="social-icons">
+        <a href="#"><img src="/icons/facebook.jpg" alt="Facebook"></a>
+        <a href="#"><img src="/icons/insta.jpg"  alt="Instagram"></a>
+        <a href="#"><img src="/icons/twitter.jpg" alt="Twitter"></a>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-col">
+      <h3>Our Pages</h3>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/Our work">Our Work</a></li>
+        <li><a href="/donate">Donate Now</a></li>
+        <li><a href="/join ">Join us</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="footer-col">
+      <h3>Contact Now</h3>
+      <ul class="contact-info">
+        <li><img src="/icons/location.jpg" alt="Location Icon"> 12, Pune, Maharastra, India</li>
+        <li><img src="/icons/mobile.jpg" alt="Phone Icon"> +91 0000 00000</li>
+        <li><img src="/icons/mail.jpg" alt="Email Icon"> example@info.com</li>
+      </ul>
+    </div>
+
+<!-- Subscribe Section in Footer -->
+<div class="footer-subscribe">
+  <h3>Subscribe & Spread Smiles</h3>
+  <form id="footer-subscribe-form" action="/subscribe" method="POST">
+    <input type="text" placeholder="Your Full Name" required pattern="[A-Za-z\s]{2,}" title="Only letters, min 2.">
+    <input type="email" placeholder="Your Email Address" required>
+    <input type="tel" placeholder="Your Phone Number" pattern="[0-9]{10}" title="10-digit number only.">
+    <button type="submit">Subscribe</button>
+    <p>if you are already subscribed and want to unusubscribe</p>
+        <button1 id="unsubscribeBtn" class="unsubscribe-btn">Unsubscribe</button>
+  </form>
+</div>
+
+
+
+<script>
+document.getElementById("footer-subscribe-form").addEventListener("submit", function(e) {
+  e.preventDefault();
+  alert("Thank you for subscribing!");
+  // Yahan future mein backend call add karna
+});
+</script>
+
+
+
+  </div>
+</footer>
+</body>
+</html>

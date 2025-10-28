@@ -1,0 +1,22 @@
+const express = require("express");
+const router = express.Router();
+const Subscriber = require("../models/subscriber");
+
+// middleware
+function requireAdmin(req, res, next) {
+  if (req.session && req.session.adminId) return next();
+  return res.redirect('/admin/login');
+}
+
+// Subscribers list page
+// this was for linking
+router.get("/subscribers", requireAdmin, async (req, res) => {
+  try {
+    const subscribers = await Subscriber.find().sort({ createdAt: -1 });
+    res.render("admin/subscribers", { subscribers }); 
+  } catch (err) {
+    res.status(500).send("Error loading subscribers");
+  }
+});
+module.exports = router;
+

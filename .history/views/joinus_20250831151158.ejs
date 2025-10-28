@@ -1,0 +1,110 @@
+<%- include ('partials/header') %>
+
+<section class="sec1">
+  <div class="container">
+
+    <!-- TOP SECTION -->
+    <div class="container-header">
+      <h1>Become a Volunteer</h1>
+      <p>At Child Smile Foundation, volunteers are the backbone of our mission. Join us to spread smiles and change lives.</p>
+
+      <h3>Why Volunteer with Us?</h3>
+      <ul>
+        <li>Impact lives of underprivileged children.</li>
+        <li>Gain experience & volunteer certificate.</li>
+        <li>Participate in real community projects.</li>
+      </ul>
+
+      <h3>How You Can Contribute</h3>
+      <p>Teach, manage events, run awareness drives, or help in health camps — there’s a role for everyone!</p>
+    </div>
+
+    <!-- BOTTOM SECTION (FORM + IMAGE) -->
+    <div class="container-body">
+      <!-- LEFT: FORM -->
+      <div class="left">
+        <form id="volunteerForm" action="/joinus" method="POST" onsubmit="return validateForm()">
+          <input type="text" name="fullname" placeholder="Full Name" required minlength="2">
+          <input type="email" name="email" placeholder="Email Address" required>
+          <input type="tel" name="phone" placeholder="Phone Number (10 digits)" required pattern="[0-9]{10}">
+          <input type="text" name="address" placeholder="Address / City" required>
+
+          <!-- ✅ DOB field -->
+          <label><strong>Date of Birth:</strong></label>
+          <input type="date" name="dob" id="dob" required>
+
+          <!-- Skills -->
+          <div class="form-group">
+            <label for="skills">Skills</label>
+            <input list="skills-options" id="skills" name="skills" placeholder="Type or select your skill" required>
+            <datalist id="skills-options">
+              <option value="Teaching"></option>
+              <option value="Fundraising"></option>
+              <option value="Event Management"></option>
+              <option value="Communication Skills"></option>
+              <option value="Content Writing"></option>
+              <option value="Social Media Management"></option>
+            </datalist>
+          </div>
+
+          <!-- Program -->
+          <label><strong>Select Program:</strong></label>
+          <select name="program" required>
+            <option value="">-- Select Program --</option>
+            <option value="Education Support">Education Support</option>
+            <option value="emergency medical support">Emergency Medical Support</option>
+            <option value="Orphange and Education Support ">Orphange and Education Support</option>
+            <option value="Animal support ">Animal support</option>
+            <option value="Old Age Support ">Old Age Support</option>
+            <option value="Women Empowerment ">Women Empowerment </option>
+            <option value="Mid Day Meal Support ">Mid Day Meal Support</option>
+
+          </select>
+
+          <!-- Message -->
+          <textarea name="message" rows="4" placeholder="Why do you want to join us?" required></textarea>
+
+          <button type="submit">Join Us</button>
+        </form>
+      </div>
+
+      <!-- RIGHT: IMAGE -->
+      <div class="right">
+        <img src="/images/mission.jpg" alt="Volunteers with children">
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function validateForm() {
+    const form = document.getElementById('volunteerForm');
+    const phone = form.phone.value.trim();
+    const dob = document.getElementById('dob').value;
+
+    // Phone validation
+    if (!/^\d{10}$/.test(phone)) {
+      alert("Please enter a valid 10-digit phone number.");
+      return false;
+    }
+
+    // DOB validation → age must be between 16 and 80
+    if (dob) {
+      const today = new Date();
+      const birthDate = new Date(dob);
+      let age = today.getFullYear() - birthDate.getFullYear();
+      const m = today.getMonth() - birthDate.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+      }
+
+      if (age < 16 || age > 80) {
+        alert("Age must be between 16 and 80 years.");
+        return false;
+      }
+    }
+    return true;
+  }
+</script>
+
+<%- include('partials/footer') %>

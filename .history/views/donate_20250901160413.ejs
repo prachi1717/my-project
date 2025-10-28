@@ -1,0 +1,136 @@
+ <%- include ('partials/header') %>
+
+<!-- HERO SECTION -->
+<section class="hero-donate">
+  <div class="hero-content">
+    <h1>Bring a Smile — Donate Now</h1>
+    <p>Your support helps us educate, feed, and care for underprivileged children.</p>
+  </div>
+</section>
+
+<section class="sec">
+
+
+<div class="donate-form-container">
+  <h2>Bring a Smile — Donate Now</h2>
+
+  <!-- Preset Amount Buttons -->
+  <div class="amount-buttons">
+    <button type="button" onclick="setAmount(500)">₹500</button>
+    <button type="button" onclick="setAmount(1000)">₹1000</button>
+    <button type="button" onclick="setAmount(2500)">₹2500</button>
+     <button type="button" onclick="setAmount(3000)">₹3000</button>
+      <button type="button" onclick="setAmount(5000)">₹5000</button>
+  </div>
+
+  <form id="donateForm">
+    <!-- to add a Custom Amount  -->
+    <div class="form-group full-width">
+      <label>Or Enter Custom Amount (INR)</label>
+      <input type="number" id="amount" placeholder="Custom amount" min="1" required>
+    </div>
+
+    <!-- Name -->
+    <div class="form-group name">
+      <label>Full Name</label>
+      <input type="text" id="name" placeholder="Your Name" required>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group email">
+      <label>Email Address</label>
+      <input type="email" id="email" placeholder="you@example.com" required>
+    </div>
+
+    <!-- Phone -->
+    <div class="form-group phone">
+      <label>Phone Number</label>
+      <input type="tel" id="phone" placeholder="10-digit phone no">
+    </div>
+
+    <!-- Cause  of why to donate-->
+    <div class="form-group cause">
+      <label>Select Program / Cause</label>
+      <select id="cause" required>
+        <option value="">-- Select a Cause --</option>
+        <option value="education">Education Support</option>
+        <option value="animal">Orphange & education Support</option>
+        <option value="orphange">Emergency Medical support</option>
+        <option value="orphange">Animal support</option>
+        <option value="orphange">Ols Age Support</option>
+        <option value="orphange">Mid Day Meal Support</option>
+        <option value="orphange">Women Empowerment Support</option>
+      </select>
+    </div>
+
+    <!-- Payment button here -->
+    <button type="submit" class="donate-btnn">Proceed to Donate</button>
+
+    <!-- Trust Note -->
+    <p class="trust-note">🔒 Your donation is 100% secure and will directly benefit the children.</p>
+  </form>
+</div>
+  
+ 
+</section>
+
+<!-- Mini Script for Preset Buttons -->
+<!-- Keep only ONE submit handler -->
+<script>
+  function setAmount(val) {
+    document.getElementById('amount').value = val;
+  }
+
+  document.getElementById('donateForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const amount = parseFloat(document.getElementById('amount').value.trim());
+    const cause = document.getElementById('cause').value;
+
+    if (name.length < 2) {
+      alert("Please enter a valid name.");
+      return;
+    }
+    if (!email.includes('@') || !email.includes('.')) {
+      alert("Please enter a valid email.");
+      return;
+    }
+    if (phone && phone.length !== 10) {
+      alert("Please enter a valid 10-digit phone number.");
+      return;
+    }
+    if (isNaN(amount) || amount <= 0) {
+      alert("Please enter a valid donation amount.");
+      return;
+    }
+    if (cause === "") {
+      alert("Please select a cause.");
+      return;
+    }
+
+    try {
+      const res = await fetch("/donate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, phone, amount, cause })
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        alert("✅ Donation form submitted successfully! (Payment pending)");
+        document.getElementById("donateForm").reset();
+      } else {
+        alert("❌ Error: " + data.message);
+      }
+    } catch (error) {
+      console.error(error);
+      alert("Server error, please try again later.");
+    }
+  });
+</script>
+
+
+  <%- include('partials/footer') %>

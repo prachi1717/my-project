@@ -1,0 +1,115 @@
+ <%- include ('partials/header') %>
+<section>
+<div class="container">
+    <h2>Join Us as a Volunteer</h2>
+    <form id="volunteerForm">
+
+      <div class="form-group">
+        <label for="name">Full Name *</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number *</label>
+        <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="dob">Date of Birth *</label>
+        <input type="date" id="dob" name="dob" required>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address *</label>
+        <input type="text" id="address" name="address" required>
+      </div>
+
+      <div class="form-group skills-group">
+        <label>Skills *</label>
+        <div class="skills-inputs">
+          <select id="skills-dropdown" name="skills">
+            <option value="">-- Select a Skill --</option>
+            <option value="Teaching">Teaching</option>
+            <option value="Event Management">Event Management</option>
+            <option value="Fundraising">Fundraising</option>
+            <option value="Social Media">Social Media</option>
+            <option value="Counseling">Counseling</option>
+          </select>
+          <input type="text" id="skills-text" name="skillsText" placeholder="Or write your skill">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="program">Select Program *</label>
+        <select id="program" name="program" required>
+          <option value="">-- Select a Program --</option>
+          <option value="Child Education">Child Education</option>
+          <option value="Health Awareness">Health Awareness</option>
+          <option value="Fundraising Events">Fundraising Events</option>
+          <option value="Community Service">Community Service</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="whyJoin">Why do you want to join us? *</label>
+        <textarea id="whyJoin" name="whyJoin" rows="4" required></textarea>
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+</section>
+
+
+<script>
+    function validateForm() {
+      const form = document.getElementById('volunteerForm');
+      const phone = form.phone.value.trim();
+      const dob = document.getElementById('dob').value;
+
+      // Phone validation
+      if (!/^\d{10}$/.test(phone)) {
+        alert("Please enter a valid 10-digit phone number.");
+        return false;
+      }
+
+      // Skills validation
+      const checkboxes = form.querySelectorAll('input[name="skills"]:checked');
+      if (checkboxes.length === 0) {
+        alert("Please select at least one skill.");
+        return false;
+      }
+
+      // DOB validation → age must be between 16 and 80
+      if (dob) {
+        const today = new Date();
+        const birthDate = new Date(dob);
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const m = today.getMonth() - birthDate.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+          age--;
+        }
+
+        if (age < 16 || age > 80) {
+          alert("Age must be between 16 and 80 years.");
+          return false;
+        }
+      }
+
+      return true;
+    }
+  </script>
+
+
+
+
+
+
+
+ <%- include('partials/footer') %>
